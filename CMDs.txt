@@ -1,0 +1,31 @@
+
+copype amd64 D:\WinPE_Stuff\PE-SDMS\PE_SDMS_x64
+
+Dism /Mount-Image /ImageFile:"D:\WinPE_Stuff\PE-SDMS\PE_SDMS_x64\media\sources\boot.wim" /index:1 /MountDir:"D:\WinPE_Stuff\PE-SDMS\PE_SDMS_x64\mount"
+
+Dism /Unmount-Image /MountDir:"D:\WinPE_Stuff\PE-SDMS\PE_SDMS_x64\mount" /commit
+Dism /Unmount-Image /MountDir:"D:\WinPE_Stuff\PE-SDMS\PE_SDMS_x64\mount" /discard
+
+Dism /Get-Packages /Image:"D:\WinPE_Stuff\PE-SDMS\PE_SDMS_x64\mount"
+Dism /Add-Package /Image:"D:\WinPE_Stuff\PE-SDMS\PE_SDMS_x64\mount" /PackagePath:"C:\Program Files (x86)\Windows Kits\10\Assessment and Deployment Kit\Windows Preinstallation Environment\amd64\WinPE_OCs\WinPE-WMI.cab"
+Dism /Add-Package /Image:"D:\WinPE_Stuff\PE-SDMS\PE_SDMS_x64\mount" /PackagePath:"C:\Program Files (x86)\Windows Kits\10\Assessment and Deployment Kit\Windows Preinstallation Environment\amd64\WinPE_OCs\WinPE-NetFx.cab"
+
+MakeWinPEMedia /ISO D:\WinPE_Stuff\PE-SDMS\PE_SDMS_x64 D:\WinPE_Stuff\PE-SDMS\PE_SDMS_x64.iso
+
+
+
+
+
+
+copype x86 D:\WinPE_Stuff\PE-SDMS\PE_SDMS_x86
+
+Dism /Mount-Image /ImageFile:"D:\WinPE_Stuff\PE-SDMS\PE_SDMS_x86\media\sources\boot.wim" /index:1 /MountDir:"D:\WinPE_Stuff\PE-SDMS\PE_SDMS_x86\mount"
+
+Dism /Unmount-Image /MountDir:"D:\WinPE_Stuff\PE-SDMS\PE_SDMS_x86\mount" /commit
+Dism /Unmount-Image /MountDir:"D:\WinPE_Stuff\PE-SDMS\PE_SDMS_x86\mount" /discard
+
+Dism /Get-Packages /Image:"D:\WinPE_Stuff\PE-SDMS\PE_SDMS_x86\mount"
+Dism /Add-Package /Image:"D:\WinPE_Stuff\PE-SDMS\PE_SDMS_x86\mount" /PackagePath:"C:\Program Files (x86)\Windows Kits\10\Assessment and Deployment Kit\Windows Preinstallation Environment\amd64\WinPE_OCs\WinPE-WMI.cab"
+Dism /Add-Package /Image:"D:\WinPE_Stuff\PE-SDMS\PE_SDMS_x86\mount" /PackagePath:"C:\Program Files (x86)\Windows Kits\10\Assessment and Deployment Kit\Windows Preinstallation Environment\amd64\WinPE_OCs\WinPE-NetFx.cab"
+
+MakeWinPEMedia /ISO D:\WinPE_Stuff\PE-SDMS\PE_SDMS_x86 D:\WinPE_Stuff\PE-SDMS\PE_SDMS_x86.iso
